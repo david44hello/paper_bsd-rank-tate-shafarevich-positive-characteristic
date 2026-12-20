@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BSDCharP",
+  "definition_names": [],
+  "theorem_names": [
+    "BSDCharP.core_hensel_rescaling_and_transcendence",
+    "BSDCharP.core_norm_derivation_obstruction",
+    "BSDCharP.core_artin_schreier_norm_identity",
+    "BSDCharP.core_algebra_group_and_linear_engines",
+    "BSDCharP.lem_2_1_residue_unramified",
+    "BSDCharP.ex_2_2_sharpness",
+    "BSDCharP.lem_3_1_separable_kernel",
+    "BSDCharP.thm_1_2_fixed_open_brauer_finite",
+    "BSDCharP.prop_4_1_dual_hom",
+    "BSDCharP.thm_1_3_dual_torsion_finite",
+    "BSDCharP.thm_1_1_iii_bsd_rank",
+    "BSDCharP.thm_1_1_i_sha_div_finite",
+    "BSDCharP.thm_1_1_ii_stricter_sha_finite",
+    "BSDCharP.nonvacuity_interface_models"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

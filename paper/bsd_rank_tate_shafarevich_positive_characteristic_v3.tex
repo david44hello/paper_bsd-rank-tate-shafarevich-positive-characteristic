@@ -10,6 +10,8 @@
   pdfauthor={Dave Goel}
 }
 \setlength{\emergencystretch}{2em}
+\dimen\footins=9.2in
+\skip\footins=5pt plus 2pt minus 2pt
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -48,23 +50,24 @@
 
 \maketitle
 
-\begin{center}
-\vspace{-1.2\baselineskip}
+\thispagestyle{empty}\enlargethispage{0.35in}\begin{center}
+\vspace{-1.5\baselineskip}
 \footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25453037}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Let $K$ be any finitely generated field of positive characteristic $p$ and let $A$ be any abelian variety over $K$. We prove that the Tate--Shafarevich group of $A$ over $K$, defined as the kernel of $H^1(K, A) \to \prod_{v} H^1(K_v^{\sh}, A)$ over all divisorial valuations $v$ of $K$, is finite, including its $p$-primary part, with no hypotheses on reduction or transcendence degree. Consequently, the same holds for every stricter local triviality condition---including local triviality over completions, henselizations, or strict henselizations at all discrete valuations---and the Mordell--Weil rank of $A(K)$ equals the order of vanishing of Tate's $L$-function at the transcendence degree of $K$ over $\mathbb{F}_p$. Combining the recent proof of the Tate conjecture for divisors in positive characteristic with the comparison theorems of Ertl, Keller, and Qin yields the rank equality and finite exponent, which alone leaves open infinite $p$-torsion. We close this gap by proving a general finiteness theorem: for any smooth integral variety $V$ over a finite field of characteristic $p$ and any positive integer $m$, the subgroup of $\Br(V)[m]$ consisting of classes split over the strict henselization at every divisorial valuation of the function field is finite. The global reduction maps $H^1(K, A)$ directly into normalized algebraic Brauer classes on the dual abelian variety and passes to a smooth projective strict normal crossings model via a generically \'etale de Jong alteration, bounding the relative Brauer kernel by Cartan--Leray and finite generation of units and Picard groups without requiring resolution of singularities. The local heart of the proof detects wild ramification of any order-$p$ residue character along a second valuation by comparing two Gauss-valuation substitutions into a Henselian neighborhood and applying a norm-derivation obstruction.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+Let $K$ be any finitely generated field of positive characteristic $p$ and let $A$ be any abelian variety over $K$. We prove that the Tate--Shafarevich group of $A$ over $K$, defined as the kernel of $H^1(K, A) \to \prod_{v} H^1(K_v^{\sh}, A)$ over all divisorial valuations $v$ of $K$, is finite, including its $p$-primary part, with no hypotheses on reduction or transcendence degree. Consequently, the same holds for every stricter local triviality condition---including local triviality over completions, henselizations, or strict henselizations at all discrete valuations---and the Mordell--Weil rank of $A(K)$ equals the order of vanishing of Tate's $L$-function at the transcendence degree of $K$ over $\mathbb{F}_p$. Combining the recent proof of the Tate conjecture for divisors in positive characteristic with the comparison theorems of Ertl, Keller, and Qin yields the rank equality and finite exponent, which alone leaves open infinite $p$-torsion. We close this gap by proving a general finiteness theorem: for any smooth integral variety $V$ over a finite field of characteristic $p$ and any positive integer $m$, the subgroup of $\Br(V)[m]$ consisting of classes split over the strict henselization at every divisorial valuation of the function field is finite. The global reduction maps $H^1(K, A)$ directly into normalized algebraic Brauer classes on the dual abelian variety and passes to a smooth projective strict normal crossings model via a generically \'etale de Jong alteration, bounding the relative Brauer kernel by Cartan--Leray and finite generation of units and Picard groups without requiring resolution of singularities. The local heart of the proof detects wild ramification of any order-$p$ residue character along a second valuation by comparing two Gauss-valuation substitutions into a Henselian neighborhood and applying a norm-derivation obstruction.\footnotemark[3] These results are verified in Lean.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/main/timestamps}{timestamp proofs} on GitHub):
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-20, 13:41:16 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25453037}{doi:10.5281/zenodo.25453037} (latest version at \href{https://doi.org/10.5281/zenodo.25453036}{doi:10.5281/zenodo.25453036}); DigiCert RFC~3161 proof at \textbf{13:41:59 UTC} and OpenTimestamps Bitcoin commitment at \textbf{13:42 UTC} (\href{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/main/timestamps/v1}{v1 proofs}).
 \item \textbf{2026-12-20, 13:44:48 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/v1}).
 \item \textbf{2026-12-20, 14:25 UTC} --- v2 (exact UTC chronology added; mathematics unchanged): Registered \href{https://doi.org/10.5281/zenodo.25454103}{doi:10.5281/zenodo.25454103} and GitHub \url{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/v2} (\href{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/main/timestamps/v2}{v2 proofs}).
-\end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
-\footnotetext[3]{Polished version of paper forthcoming.}
+\item \textbf{2026-12-20, 15:50 UTC} --- v3 (this version; Zenodo draft reserved; verified Lean~4 formalization added, mathematics unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25456245}{doi:10.5281/zenodo.25456245} and GitHub \url{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/v3}
+\end{itemize}}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{These results are verified in Lean 4 given the stated hypotheses described next, checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/v3/lean} (Details: Theorem~1.1(i)--(iii), Theorem~1.2, Theorem~1.3, Lemma~2.1, Example~2.2, Lemma~3.1, and Proposition~4.1 are verified in Lean~4 using only Lean's three standard axioms, with no custom axioms, from abstract cohomology and valuation interfaces encoding explicitly stated external algebraic-geometry hypotheses---\v{C}esnavi\v{c}ius, Colliot-Th\'el\`ene--Skorobogatov, Deligne, de Jong, Ertl--Keller--Qin, Grothendieck, Hu--Wu, Illusie, Kahn, Lang, Milne, and the positive-characteristic Tate conjecture for divisors---without constructing their geometric instances, together with unconditional Mathlib proofs of the Hensel rescaling and completion-approximation engine, the $d/dT$ norm-derivation obstruction on $h(T)^{\mathrm{sep}}$, the Artin--Schreier norm identity in all prime characteristics, and the group, module, and linear-algebra engines.)}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[3]{Polished version of paper forthcoming.}}
 \setcounter{footnote}{3}
 
 \section{Introduction}\label{sec:intro}
