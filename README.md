@@ -1,0 +1,23 @@
+# The Birch–Swinnerton-Dyer Rank Conjecture Holds; Tate–Shafarevich Groups Are Finite Across Finitely Generated Positive-Characteristic Fields
+
+**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (December 20, 2026 UTC)  
+**Preprint:** [Zenodo (`v1`): 10.5281/zenodo.25453037](https://doi.org/10.5281/zenodo.25453037) · [Latest version (Zenodo): 10.5281/zenodo.25453036](https://doi.org/10.5281/zenodo.25453036)  
+**GitHub release tag:** [`v1`](https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/v1) · **Cryptographic timestamp proofs:** [timestamps/](https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/main/timestamps)
+
+[Read the v1 paper](paper/bsd_rank_tate_shafarevich_positive_characteristic_v1.pdf) · [v1 LaTeX source](paper/bsd_rank_tate_shafarevich_positive_characteristic_v1.tex)
+
+## Abstract
+
+Let `K` be any finitely generated field of positive characteristic `p` and let `A` be any abelian variety over `K`. We prove that the Tate–Shafarevich group of `A` over `K`, defined as the kernel of `H¹(K, A) → ∏_v H¹(K_v^{sh}, A)` over all divisorial valuations `v` of `K`, is finite, including its `p`-primary part, with no hypotheses on reduction or transcendence degree. Consequently, the same holds for every stricter local triviality condition—including local triviality over completions, henselizations, or strict henselizations at all discrete valuations—and the Mordell–Weil rank of `A(K)` equals the order of vanishing of Tate's `L`-function at the transcendence degree of `K` over `𝔽_p`. Combining the recent proof of the Tate conjecture for divisors in positive characteristic with the comparison theorems of Ertl, Keller, and Qin yields the rank equality and finite exponent, which alone leaves open infinite `p`-torsion. We close this gap by proving a general finiteness theorem: for any smooth integral variety `V` over a finite field of characteristic `p` and any positive integer `m`, the subgroup of `Br(V)[m]` consisting of classes split over the strict henselization at every divisorial valuation of the function field is finite. The global reduction maps `H¹(K, A)` directly into normalized algebraic Brauer classes on the dual abelian variety and passes to a smooth projective strict normal crossings model via a generically étale de Jong alteration, bounding the relative Brauer kernel by Cartan–Leray and finite generation of units and Picard groups without requiring resolution of singularities. The local heart of the proof detects wild ramification of any order-`p` residue character along a second valuation by comparing two Gauss-valuation substitutions into a Henselian neighborhood and applying a norm-derivation obstruction.
+
+## Contents
+
+- `paper/bsd_rank_tate_shafarevich_positive_characteristic_v1.pdf` — Version `v1` preprint (13 pages, US Letter, `amsart`; MD5 `7ccdac057e670892b3e526f904a2f1d1`).
+- `paper/bsd_rank_tate_shafarevich_positive_characteristic_v1.tex` — Standalone LaTeX source (MD5 `3e2c27eb370ecb27add565410e8153ad`).
+- `CITATION.cff` — Citation metadata.
+- `SHA256SUMS` — SHA-256 checksums for all tracked repository files.
+
+## Rights
+
+Copyright © 2026 Dave Goel. All rights reserved.

@@ -1,0 +1,524 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={The Birch-Swinnerton-Dyer Rank Conjecture Holds; Tate-Shafarevich Groups Are Finite Across Finitely Generated Positive-Characteristic Fields},
+  pdfauthor={Dave Goel}
+}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\divVal}{divVal}
+\DeclareMathOperator{\discVal}{discVal}
+
+\newcommand{\et}{\mathrm{\acute{e}t}}
+\newcommand{\sh}{\mathrm{sh}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Sha}{\mathrm{III}}
+
+\title[BSD Rank and Tate--Shafarevich Finiteness in Positive Characteristic]{The Birch--Swinnerton-Dyer Rank Conjecture Holds; Tate--Shafarevich Groups Are Finite Across Finitely Generated Positive-Characteristic Fields}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G40, 14G10; Secondary 14F22, 11G10}
+\keywords{Tate--Shafarevich group, Birch--Swinnerton-Dyer conjecture, Brauer group, positive characteristic, wild ramification, abelian varieties, de Jong alterations}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25453037}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $K$ be any finitely generated field of positive characteristic $p$ and let $A$ be any abelian variety over $K$. We prove that the Tate--Shafarevich group of $A$ over $K$, defined as the kernel of $H^1(K, A) \to \prod_{v} H^1(K_v^{\sh}, A)$ over all divisorial valuations $v$ of $K$, is finite, including its $p$-primary part, with no hypotheses on reduction or transcendence degree. Consequently, the same holds for every stricter local triviality condition---including local triviality over completions, henselizations, or strict henselizations at all discrete valuations---and the Mordell--Weil rank of $A(K)$ equals the order of vanishing of Tate's $L$-function at the transcendence degree of $K$ over $\mathbb{F}_p$. Combining the recent proof of the Tate conjecture for divisors in positive characteristic with the comparison theorems of Ertl, Keller, and Qin yields the rank equality and finite exponent, which alone leaves open infinite $p$-torsion. We close this gap by proving a general finiteness theorem: for any smooth integral variety $V$ over a finite field of characteristic $p$ and any positive integer $m$, the subgroup of $\Br(V)[m]$ consisting of classes split over the strict henselization at every divisorial valuation of the function field is finite. The global reduction maps $H^1(K, A)$ directly into normalized algebraic Brauer classes on the dual abelian variety and passes to a smooth projective strict normal crossings model via a generically \'etale de Jong alteration, bounding the relative Brauer kernel by Cartan--Leray and finite generation of units and Picard groups without requiring resolution of singularities. The local heart of the proof detects wild ramification of any order-$p$ residue character along a second valuation by comparing two Gauss-valuation substitutions into a Henselian neighborhood and applying a norm-derivation obstruction.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-20} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_bsd-rank-tate-shafarevich-positive-characteristic/tree/v1}).
+\item \textbf{2026-12-20} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25453037}{doi:10.5281/zenodo.25453037} (latest version at \href{https://doi.org/10.5281/zenodo.25453036}{doi:10.5281/zenodo.25453036}).
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+\setcounter{footnote}{3}
+
+\section{Introduction}\label{sec:intro}
+
+Let $K$ be a finitely generated field of characteristic $p > 0$ and let $A$ be an abelian variety over $K$. Write $\divVal(K)$ for the set of divisorial valuations of $K$ over $\mathbb{F}_p$, that is, discrete valuations $v$ of $K$ whose residue field $\kappa(v)$ satisfies $\trdeg_{\mathbb{F}_p} \kappa(v) = \trdeg_{\mathbb{F}_p} K - 1$ (empty when $K$ is finite). For each $v \in \divVal(K)$, let $K_v^{\sh}$ denote the fraction field of a strict henselization of the valuation ring $\mathcal{O}_{K,v}$. Following Ertl, Keller, and Qin \cite[Definition~3.1(i)]{EKQ}, we define the divisorial Tate--Shafarevich group
+\[
+ S_{\mathrm{div}}(A/K)
+ \coloneqq
+ \ker\Biggl(H^1(K, A) \longrightarrow \prod_{v \in \divVal(K)} H^1(K_v^{\sh}, A)\Biggr),
+\]
+where cohomology is taken on the \'etale site (equivalently Galois cohomology over $K$).
+
+Our main results are the following.
+\begin{itemize}
+\item \textbf{Unconditional finiteness of Tate--Shafarevich groups and BSD rank in all transcendence degrees (Theorem~\ref{thm:main}).} For every finitely generated field $K$ of characteristic $p > 0$ and every abelian variety $A/K$, with arbitrary bad reduction and arbitrary transcendence degree $d = \trdeg_{\mathbb{F}_p} K$, the group $S_{\mathrm{div}}(A/K)$ is finite---including its full $p$-primary part---and the Mordell--Weil rank of $A(K)$ equals the order of vanishing of Tate's $L$-function $\Phi_1(A/K, s)$ at $s = d$. This closes the $p$-primary finiteness obstruction left open by Ertl, Keller, and Qin \cite{EKQ} and extends the global function field ($d = 1$) finiteness of \cite{OpenAI-Div} to all higher-dimensional function fields.
+\item \textbf{Finiteness of bounded-order divisorially tame Brauer groups (Theorem~\ref{thm:fixed-open}).} For every smooth integral variety $V$ over a finite field $k$ of characteristic $p$ with function field $F = k(V)$ and every integer $m \ge 1$, the subgroup $T(V)[m] \subset \Br(V)[m]$ of classes vanishing in $\Br(F_v^{\sh})$ for all divisorial valuations $v$ of $F/k$ is finite.
+\item \textbf{Unconditional bounded-torsion finiteness of $S_{\mathrm{div}}(A/K)$ (Theorem~\ref{thm:dual-torsion}).} Independent of the Tate conjecture, $S_{\mathrm{div}}(A/K)[m]$ is finite for every positive integer $m$ and every abelian variety $A/K$, without requiring resolution of singularities in positive characteristic.
+\item \textbf{Sharpness of the all-divisorial-valuations hypothesis (Example~\ref{ex:sharpness}).} We exhibit an explicit order-$p$ Brauer class of the function field of $\mathbb{P}^1_k \times \mathbb{P}^1_k$ that is tame at every prime divisor of that smooth projective model yet has wildly ramified residue along a boundary component, detected by a Gauss valuation centered at $(0, \infty)$ on this model.
+\end{itemize}
+
+\subsection{Statements of the main theorems}
+
+To state the rank formula precisely, let $d = \trdeg_{\mathbb{F}_p} K$ and let $k$ be the algebraic closure of $\mathbb{F}_p$ in $K$, of cardinality $q$. Choose a smooth separated integral (for instance, smooth affine) $k$-variety $U$ with function field $K$ over which $A$ extends to an abelian scheme $\rho \colon \mathcal{A} \to U$ (when $d = 0$, $U = \Spec k$ and $\mathcal{A} = A$). Fix a prime $\ell \ne p$. For each closed point $y \in |U|$ with residue field cardinality $q_y = |\kappa(y)|$ and arithmetic Frobenius $\sigma_y \in \Gal(\overline{\kappa(y)}/\kappa(y))$, define following Tate \cite{Tate65} and \cite[Introduction, p.~2]{EKQ} the local factor and $L$-function
+\[
+ P_{y,1}(T) \coloneqq \det\bigl(1 - \sigma_y^{-1} T \mid H^1_{\et}(\mathcal{A}_{\bar{y}}, \mathbb{Q}_\ell)\bigr),
+ \qquad
+ \Phi_1(\mathcal{A}/U, s) \coloneqq \prod_{y \in |U|} \frac{1}{P_{y,1}(q_y^{-s})}.
+\]
+By \cite[Proposition~1.2, p.~8]{EKQ}, the Euler product converges absolutely for $\operatorname{Re}(s) > d + \frac{1}{2}$, and its zeros and poles in the strip $d - \frac{1}{2} < \operatorname{Re}(s) \le d + \frac{1}{2}$ are independent of the choice of smooth projective model $\mathcal{A} \to U$. By the Grothendieck trace formula (see the first display in the proof of \cite[Proposition~1.11, p.~11]{EKQ}), $\Phi_1(\mathcal{A}/U, s)$ extends to a rational function of $q^{-s}$. Hence the order of vanishing $\ord_{s = d} \Phi_1(A/K, s) \coloneqq \ord_{s = d} \Phi_1(\mathcal{A}/U, s)$ is well-defined and depends only on $A/K$.
+
+\begin{theorem}\label{thm:main}
+Let $K$ be a finitely generated field of characteristic $p > 0$ of transcendence degree $d = \trdeg_{\mathbb{F}_p} K$, and let $A$ be an abelian variety over $K$. Then:
+\begin{enumerate}
+\item[(i)] The divisorial Tate--Shafarevich group $S_{\mathrm{div}}(A/K)$ is finite, including its $p$-primary component.
+\item[(ii)] Consequently, for every set $\Sigma$ of valuations of $K$ containing $\divVal(K)$, the Tate--Shafarevich subgroup $\ker\bigl(H^1(K, A) \to \prod_{v \in \Sigma} H^1(L_v, A)\bigr)$ is finite whenever for each $v \in \divVal(K)$ the overfield $L_v/K$ either satisfies $K \subset L_v \subset K_v^{\sh}$ (for instance, the henselization $K_v^h$ or strict henselization $K_v^{\sh}$) or equals the completion $\widehat{K}_v$. In particular, the all-discrete Tate--Shafarevich group $\Sha(A/K)$ over $\discVal(K)$ (with strict henselizations, henselizations, or completions) is finite.
+\item[(iii)] The Birch--Swinnerton-Dyer rank conjecture holds for $A/K$:
+\[
+ \rk A(K) = \ord_{s = d} \Phi_1(A/K, s).
+\]
+\end{enumerate}
+\end{theorem}
+
+We make no claim regarding a higher-dimensional leading-term formula for $\Phi_1(A/K, s)$ at $s = d$ (compare \cite{Keller19} for the everywhere good reduction case over smooth projective geometrically connected bases).
+
+Throughout, $\Br(X) \coloneqq H^2_{\et}(X, \Gm)_{\mathrm{tors}}$ denotes the cohomological Brauer group; when $X$ is regular, integral, and Noetherian, $H^2_{\et}(X, \Gm)$ is already torsion \cite[Proposition~1.4]{Groth-BrII} (see also \cite[Lemma~3.5.2, p.~88]{CTS}), so $\Br(X) = H^2_{\et}(X, \Gm)$. Our analytic and geometric engine is the following unconditional finiteness theorem for Brauer classes of bounded order.
+
+\begin{theorem}\label{thm:fixed-open}
+Let $k$ be a finite field of characteristic $p > 0$ and let $V$ be a smooth integral $k$-variety with function field $F = k(V)$. Set
+\[
+ T(V) \coloneqq \ker\Biggl(\Br(V) \longrightarrow \prod_{v \in \divVal(F)} \Br(F_v^{\sh})\Biggr).
+\]
+Then $T(V)[m]$ is finite for every positive integer $m$.
+\end{theorem}
+
+Combining Theorem~\ref{thm:fixed-open} with a direct cohomological map into normalized algebraic Brauer classes on the dual abelian variety yields bounded-torsion finiteness for $S_{\mathrm{div}}(A/K)$ without invoking the Tate conjecture or resolution of singularities.
+
+\begin{theorem}\label{thm:dual-torsion}
+Let $K$ be a finitely generated field of characteristic $p > 0$ and let $A$ be an abelian variety over $K$. Then $S_{\mathrm{div}}(A/K)[m]$ is finite for every positive integer $m$.
+\end{theorem}
+
+\subsection{Context and method of proof}
+
+Over global function fields ($d = 1$), where classical Tate--Shafarevich groups are defined by local triviality over completions $\widehat{K}_v$, the equivalence of the Birch--Swinnerton-Dyer conjecture with finiteness of an $\ell$-primary or $p$-primary part of the Tate--Shafarevich group was established by Artin--Tate \cite{Tate66}, Milne \cite{Milne75}, Schneider \cite{Schneider82}, and Kato--Trihan \cite{KT03}. Over higher-dimensional finitely generated fields ($d \ge 1$) of characteristic $p > 0$, Keller treated abelian varieties extending to abelian schemes with everywhere good reduction, establishing bounded-torsion finiteness over smooth proper bases \cite[Theorem~3.14 and Lemma~5.1]{Keller22} and conditional prime-to-$p$ leading-term formulas over smooth projective geometrically connected bases \cite[Theorem~2.7.19]{Keller19}. For arbitrary abelian varieties with arbitrary bad reduction, Ertl, Keller, and Qin \cite{EKQ} studied the all-discrete strict group $\Sha(A/K)$ and the divisorial strict group $S_{\mathrm{div}}(A/K)$, proving that the Tate conjecture for divisors over finite fields implies the BSD rank conjecture \cite[Corollary~4.12(iii)]{EKQ}, finiteness of the prime-to-$p$ part of $\Sha(A/K)$ \cite[Theorem~A and Theorem~4.1]{EKQ}, and finiteness of the \emph{exponent} of the $p$-primary part of both $\Sha(A/K)$ and $S_{\mathrm{div}}(A/K)$ \cite[Theorem~A and Proposition~3.32(ii)]{EKQ}; see also Li--Qin \cite[Theorem~1.2]{LQ24} for the equivalence of the Tate conjecture with finite exponent of the $p$-primary Galois-invariant geometric Brauer group $\Br(X_{K^{\sep}})^{G_K}$ of smooth projective geometrically integral varieties. Recently, the Tate conjecture for divisors on smooth proper varieties over finitely generated fields of positive characteristic was proved in \cite{OpenAI-Div}, yielding full BSD and finiteness of the classical Tate--Shafarevich group in the global function field case $d = 1$ \cite[Theorem~1.2]{OpenAI-Div}.
+
+In higher transcendence degree $d \ge 2$ with bad reduction, finite exponent alone cannot rule out an infinite elementary abelian $p$-group inside $S_{\mathrm{div}}(A/K)[p]$. The difficulty is characteristic-$p$ wild ramification: for a discrete valuation $v$ with imperfect residue field $\kappa(v)$, vanishing of a class $\alpha \in \Br(F)[p]$ in $\Br(F_v^{\sh})$ forces $\alpha$ to be \emph{tame} at $v$, meaning it still carries a residue character $\partial_v \alpha \in H^1(\kappa(v), \mathbb{Z}/p)$. Along a boundary divisor $D$ of a compactification, an unbounded family of wildly ramified Artin--Schreier characters in $H^1(k(D), \mathbb{Z}/p)$ could in principle produce infinitely many order-$p$ Brauer classes, and Example~\ref{ex:sharpness} shows that testing tameness only at the prime divisors of a single smooth proper model does not rule out wild ramification of boundary residues.
+
+Our proof overcomes this in three steps:
+\begin{enumerate}
+\item \emph{Local wild-ramification detection (Section~\ref{sec:residue-test}).} Using a coefficient field in the henselization $F_v^h = E(t)^h_{(t)}$ ($E = \kappa(v)$), we descend the tame splitting $\alpha = \beta + (\chi, t)$ to an integral standard \'etale neighborhood of $t = 0$. Given any divisorial valuation $u$ of $E$ with uniformizer $\pi$, two substitutions $t \mapsto \pi^N T$ and $t \mapsto \pi^N T^2$ into the Gauss henselization $E(T)_w^h$ induce divisorial valuations on $F$ for all large $N$. Because both pullbacks of $\alpha$ vanish over $E(T)_w^{\sh}$ and have the same constant term $\beta$, subtracting gives $(\chi, T) = 0$. A norm-derivation test using $d/dT$ (handling both totally ramified and purely inseparable residue extensions, including $p = 2$) then shows that $\chi = \partial_v \alpha$ must be unramified at $u$.
+\item \emph{Fixed-open Brauer finiteness via alterations (Section~\ref{sec:fixed-open}).} For $m = p$, de Jong's alteration theorem \cite[Theorem~4.1]{dJ} replaces $V$ by a generically \'etale alteration $V' \to V$ admitting a smooth projective compactification $Y$ with strict normal crossings boundary. Shrinking $V$ to a dense open over which the Galois closure of $k(V')/k(V)$ is finite \'etale Galois with group $G$, the Cartan--Leray spectral sequence and Kahn's finite generation theorem for units and Picard groups \cite{Kahn} bound the kernel of $\Br(V) \to \Br(k(V'))$, even when $p \mid |G|$. On $Y$, Lemma~\ref{lem:residue-test} forces all boundary residues into the finite groups $H^1_{\et}(D, \mathbb{Z}/p)$, and Brauer purity \cite{Ces} lands the common kernel in $\Br(Y)[p]$, which is finite by Illusie's Cartier sequence \cite{Ill}.
+\item \emph{Direct dual abelian variety reduction and exponent assembly (Sections~\ref{sec:dual}--\ref{sec:main-proof}).} Spreading $A$ and its dual $B = A^\vee$ to dual abelian schemes $\mathcal{A}, \mathcal{B} \to U$, the zero section splits off the bottom row of the Leray spectral sequence for $\mathcal{B} \to U$ and sends $S_{\mathrm{div}}(A/K)$ into $T(\mathcal{B})$ with finite kernel (controlled by the N\'eron--Severi group of $B$). This yields Theorem~\ref{thm:dual-torsion}; combining with \cite{OpenAI-Div} and \cite{EKQ} completes Theorem~\ref{thm:main}.
+\end{enumerate}
+
+\section{Ramification of a residue character}\label{sec:residue-test}
+
+Let $k$ be a perfect field of characteristic $p > 0$. For a discrete valuation $v$ of a field $F$, write $F_v^h$ and $F_v^{\sh}$ for the fraction fields of the henselization and strict henselization of its valuation ring. We call a class $\alpha \in \Br(F)$ \emph{tame at $v$} if it vanishes in $\Br(F_v^{\sh})$. Such a class may still have a nonzero residue. Our aim is to show that ramification of this residue would force failure of tameness at a different divisorial valuation.
+
+\subsection{The residue on the tame subgroup}
+
+Let $R$ be the valuation ring of $v$, $E = \kappa(v)$ its residue field, and $j \colon \Spec F \to \Spec R$, $i \colon \Spec E \to \Spec R$ the generic and closed inclusions. There is an exact sequence
+\begin{equation}\label{eq:tame-exact}
+ 0 \longrightarrow \Br(R)
+ \longrightarrow \ker\bigl(\Br(F) \longrightarrow \Br(F_v^{\sh})\bigr)
+ \xrightarrow{\ \partial_v\ } H^1(E, \mathbb{Q}/\mathbb{Z}).
+\end{equation}
+We recall the argument (compare the proof of \cite[Proposition~3.6.1, pp.~90--91]{CTS}, whose stated conclusions assume prime-to-characteristic torsion or perfect residue field) to emphasize that \eqref{eq:tame-exact} holds at $p$ without assuming $E$ is perfect. On the small \'etale site of $\Spec R$, we have $R^1 j_* \Gm = 0$ by Hilbert's Theorem~90 on stalks. The generic geometric stalk of $R^2 j_* \Gm$ vanishes and the closed geometric stalk is $H^2_{\et}(F_v^{\sh}, \Gm) = \Br(F_v^{\sh})$. Consequently, the Leray spectral sequence for $j$ identifies the middle group in \eqref{eq:tame-exact} with $H^2_{\et}(R, j_* \Gm)$. Applying \'etale cohomology to the exact sequence of sheaves on $\Spec R$,
+\[
+ 1 \longrightarrow \Gm \longrightarrow j_* \Gm \xrightarrow{\ v\ } i_* \mathbb{Z} \longrightarrow 0,
+\]
+and using $H^1_{\et}(E, \mathbb{Z}) = 0$ together with the connecting isomorphism $H^2_{\et}(E, \mathbb{Z}) \cong H^1_{\et}(E, \mathbb{Q}/\mathbb{Z})$ gives \eqref{eq:tame-exact}. Passing from $R$ to its henselization $R^h$ commutes with this construction because both have the same closed geometric point and strict henselization.
+
+Suppose now that $R^h$ contains a coefficient field lifting $E$, which we also denote by $E$. For a uniformizer $t$ of $R$, any tame class $\alpha \in \Br(F)[p]$ satisfies
+\begin{equation}\label{eq:tame-split}
+ \alpha|_{F_v^h} = \beta + (\chi, t),
+ \qquad \beta \in \Br(E)[p], \quad \chi = \partial_v \alpha \in H^1(E, \mathbb{Z}/p).
+\end{equation}
+Here $(\chi, t) \in \Br(F_v^h)[p]$ is obtained by taking the image of $\chi \in H^1(E, \mathbb{Z}/p) \subset H^1(E, \mathbb{Q}/\mathbb{Z})$ under the connecting homomorphism to $H^2(G_E, \mathbb{Z})$ (where $G_E = \Gal(E^{\sep}/E)$), mapping $1 \mapsto t$ to land in $H^2(G_E, (F_v^{\sh})^\times)$, and inflating to $\Br(F_v^h)$. Indeed, over the henselian ring $R^h$, the cohomology of $j_* \Gm$ is identified with the Galois cohomology $H^*(G_E, (F_v^{\sh})^\times)$ by passing to the strict henselization (where global sections on $\Spec R^{\sh}$ are exact) and applying Galois descent. Since $v(t) = 1$, the valuation map sends $(\chi, t)$ to $\chi$, so $\alpha|_{F_v^h} - (\chi, t)$ lies in $\Br(R^h)[p]$. By Azumaya's theorem \cite[Theorem~3.4.2(i), p.~86]{CTS}, reduction modulo $t$ identifies $\Br(R^h)$ with $\Br(E)$, and the coefficient field $E \hookrightarrow R^h$ splits this isomorphism, giving \eqref{eq:tame-split}.
+
+We also recall that for any field $L$ of characteristic $p$, any character $\chi \in H^1(L, \mathbb{Z}/p)$ of order $p$ cutting out a cyclic degree-$p$ Galois extension $M/L$, and any $b \in L^\times$, the condition $(\chi, b) = 0$ in $\Br(L)$ is equivalent to $b \in N_{M/L}(M^\times)$. Indeed, the periodic resolution for the cyclic group $\Gal(M/L)$ identifies $H^2(\Gal(M/L), M^\times)$ with $L^\times / N_{M/L}(M^\times)$ sending $(\chi, b)$ to the class of $b$, and inflation $H^2(\Gal(M/L), M^\times) \to \Br(L)$ is injective by Hilbert's Theorem~90. This direct description holds in characteristic $p$ as well.
+
+\begin{lemma}\label{lem:residue-test}
+Let $F/k$ be a finitely generated field extension and let $\alpha \in \Br(F)[p]$ be tame at every divisorial valuation of $F/k$. Then for every divisorial valuation $v$ of $F/k$, the residue character $\partial_v \alpha \in H^1(\kappa(v), \mathbb{Z}/p)$ is unramified at every divisorial valuation of $\kappa(v)/k$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Identification of the henselization.}
+Put $E = \kappa(v)$, $R = \mathcal{O}_{F,v}$, and choose a uniformizer $t \in R$ of $v$. Note first that $E/k$ is finitely generated: lifting a transcendence basis of $E/k$ to $R$ and adjoining $t$ produces a purely transcendental subfield of $F$ of the same transcendence degree $\trdeg_k E + 1 = \trdeg_k F$, over which $F$ is finite, so $E$ is finite over the residue field generated by the transcendence basis. Because $k$ is perfect and $E/k$ is finitely generated, $E/k$ admits a separating transcendence basis. Lift such a basis to elements of $R$ and let $E_0 \subset F$ be the subfield they generate over $k$; reduction identifies $E_0$ with a subfield of $E$ over which $E$ is finite separable. By Hensel's lemma in $R^h$, the finite separable extension $E/E_0$ lifts uniquely to a coefficient field $E \subset R^h$. We claim that
+\[
+ F_v^h = E(t)^h_{(t)}.
+\]
+Indeed, since $v$ is divisorial, $F$ is a finite extension of $E_0(t)$. The discrete valuation ring $R_0 = E_0[t]_{(t)}$ is a localization of a finitely generated $k$-algebra, hence excellent; its integral closure $S$ in $F$ is therefore a finite $R_0$-module, and $R$ is the localization of $S$ at the maximal ideal corresponding to $v$. Base-changing along $R_0 \to R_0^h$, the finite $R_0^h$-algebra $S \otimes_{R_0} R_0^h$ decomposes as a finite product of henselian local rings, one of which is $R^h$. Thus $R^h$ is a finite free $R_0^h$-module. Because $t$ is a uniformizer of both $R_0^h$ and $R^h$, Nakayama's lemma gives
+\[
+ \rk_{R_0^h}(R^h) = \dim_{E_0}(R^h / t R^h) = [E : E_0].
+\]
+On the other hand, the subring $E[t]_{(t)}^h \subset R^h$ is finite \'etale of rank $[E : E_0]$ over $R_0^h$ and maps onto $R^h / t R^h = E$, so $R^h = E[t]_{(t)}^h$ and $F_v^h = E(t)^h_{(t)}$.
+
+Since $E[t]_{(t)}^h$ is the filtered colimit of pointed \'etale neighborhoods of $(E[t]_{(t)}, (t))$ with residue field $E$, and since $F$ is finitely generated over $E_0(t)$ and the Brauer group commutes with filtered colimits of fields, there exists an integral standard \'etale neighborhood $(A, \mathfrak{q})$ of $(E[t]_{(t)}, (t))$ with $\kappa(\mathfrak{q}) = E$ whose fraction field $P = \Frac(A) \subset F_v^h$ contains $F$ and satisfies the identity \eqref{eq:tame-split} already in $\Br(P)$. Explicitly, we may write $A = (E[t]_{(t)}[X]/(g(t, X)))_{h(t, X)}$ where $g \in E[t]_{(t)}[X]$ is monic in $X$, $g(0, a) = 0$ for some $a \in E$, $g_X(0, a) \ne 0$, and $h(0, a) \ne 0$.
+
+\emph{Step 2: Two Gauss-valuation substitutions.}
+Fix a divisorial valuation $u$ of $E/k$ with uniformizer $\pi \in E$, and let $T$ be an indeterminate. Let $w$ be the Gauss extension of $u$ to $E(T)$ (with $w(\sum c_i T^i) = \min_i u(c_i)$), so $\pi$ remains a uniformizer of $w$ and the residue field is $\kappa(u)(T)$, with the image of $T$ transcendental over $\kappa(u)$. Put $L = E(T)_w^h$ with valuation ring $\mathcal{O}_L$.
+
+We claim that for every sufficiently large integer $N$, there are two $E$-embeddings $\phi_1, \phi_2 \colon P \hookrightarrow L$ satisfying
+\[
+ \phi_1(t) = \pi^N T, \qquad \phi_2(t) = \pi^N T^2.
+\]
+To see this, first expand $g$ and $h$ around $X = a$ in the translated variable $Y = X - a$:
+\[
+ g(t, a + Y) = \sum_{j=0}^m c_j(t) Y^j,
+ \qquad
+ h(t, a + Y) = \sum_{j=0}^r d_j(t) Y^j,
+\]
+with $c_j(t), d_j(t) \in E[t]_{(t)}$, $c_0(0) = g(0, a) = 0$, $c_1(0) = g_X(0, a) \ne 0$, and $d_0(0) = h(0, a) \ne 0$. Fix an integer $K_0 \ge 1$ large enough that
+\[
+ u\bigl(\pi^{(j-1)K_0} c_j(0) / c_1(0)\bigr) > 0 \quad (2 \le j \le m),
+ \qquad
+ u\bigl(\pi^{jK_0} d_j(0) / d_0(0)\bigr) > 0 \quad (1 \le j \le r).
+\]
+Then the rescaled limiting polynomials $\pi^{-K_0} c_1(0)^{-1} g(0, a + \pi^{K_0} Z)$ and $d_0(0)^{-1} h(0, a + \pi^{K_0} Z)$ lie in $\mathcal{O}_{E,u}[Z]$ and reduce modulo $\pi$ to $Z$ and $1$, respectively.
+
+Under either substitution $t_i \in \{\pi^N T, \pi^N T^2\}$, we have $w(t_i) = N$, so as $N \to \infty$ every element $q(t) \in E[t]_{(t)}$ satisfies $w(q(t_i) - q(0)) \to \infty$ in $L$ (in particular, every denominator polynomial with nonzero constant term becomes a unit in $L$, giving $E$-algebra maps $E[t]_{(t)} \to L$, $t \mapsto t_i$). Thus, for our fixed $K_0$ and all sufficiently large $N$, the rescaled polynomials
+\[
+ \tilde{g}_i(Z) \coloneqq \pi^{-K_0} c_1(0)^{-1} g(t_i, a + \pi^{K_0} Z),
+ \qquad
+ \tilde{h}_i(Z) \coloneqq d_0(0)^{-1} h(t_i, a + \pi^{K_0} Z)
+\]
+lie in $\mathcal{O}_L[Z]$ and satisfy $\tilde{g}_i(Z) \equiv Z \pmod{\pi}$ and $\tilde{h}_i(Z) \equiv 1 \pmod{\pi}$. By Hensel's lemma in $\mathcal{O}_L$, there exists a root $Z_i \in \pi \mathcal{O}_L$ of $\tilde{g}_i$, giving $x_i = a + \pi^{K_0} Z_i \in L$ with $g(t_i, x_i) = 0$, $w(x_i - a) \ge K_0 + 1$, and $\tilde{h}_i(Z_i) \in 1 + \pi \mathcal{O}_L \subset \mathcal{O}_L^\times$, hence $h(t_i, x_i) \ne 0$. This defines $E$-algebra homomorphisms $\phi_i \colon A \to L$ sending $t \mapsto t_i$ and $X \mapsto x_i$. Because $A$ is an integral domain algebraic over $E[t]$, every nonzero element of $A$ satisfies a polynomial relation over $E[t]$ with nonzero constant term in $E[t]$; since both $\pi^N T$ and $\pi^N T^2$ are transcendental over $E$ (even when $p = 2$), no nonzero element of $A$ maps to $0$. Thus $\phi_1, \phi_2$ are injective and extend to $E$-embeddings $P \hookrightarrow L$.
+
+For each $i \in \{1, 2\}$, the pullback of $w$ along $\phi_i|_F \colon F \hookrightarrow L$ is a divisorial valuation $w_i$ of $F/k$. Indeed, $P$ is finitely generated over $k$ (as a finite extension of $E(t)$) and $\trdeg_k P = \trdeg_k E + 1 = \trdeg_k F$, so $P/F$ is finite; moreover $P$ is algebraic over $E(t)$, $E(T)$ is algebraic over $E(\phi_i(t))$, and $L$ is algebraic over $E(T)$. Hence $L$ is algebraic over $\phi_i(F)$. Restricting $w$ to $F$ therefore yields a discrete valuation $w_i$ (nontrivial since $w_i(t) = N > 0$) whose residue field $\kappa(w_i)$ has $\kappa(w) = \kappa(u)(T)$ algebraic over it. Thus
+\[
+ \trdeg_k \kappa(w_i) = \trdeg_k \kappa(u)(T) = (\trdeg_k E - 1) + 1 = \trdeg_k F - 1,
+\]
+so $w_i$ is divisorial over $k$.
+
+Let $L' = E(T)_w^{\sh}$. For each $i \in \{1, 2\}$, choosing a compatible geometric closed point induces an embedding $F_{w_i}^{\sh} \hookrightarrow L'$ extending $\phi_i|_F$. Since $\alpha$ is tame at $w_i$, we have $\phi_i(\alpha) = 0$ in $\Br(L')$. Because $\phi_1$ and $\phi_2$ both restrict to the identity on $E$ inside $P$, the constant term $\beta \in \Br(E)[p]$ and the character $\chi \in H^1(E, \mathbb{Z}/p)$ in \eqref{eq:tame-split} have identical images under $\phi_1$ and $\phi_2$. Subtracting $\phi_1(\alpha) = 0$ from $\phi_2(\alpha) = 0$ in $\Br(L')$ gives
+\[
+ 0 = (\chi, \pi^N T^2) - (\chi, \pi^N T) = (\chi, T) \qquad \text{in } \Br(L').
+\]
+
+\emph{Step 3: The norm-derivation obstruction.}
+Let $H = E_u^{\sh} \hookrightarrow L'$ (with compatible geometric points) and put $h = \kappa(u)^{\sep}$. Then the residue fields of $H$ and $L'$ are $h$ and $h(T)^{\sep}$, respectively, and $\pi$ is a common uniformizer of both discrete valuation rings $\mathcal{O}_H$ and $\mathcal{O}_{L'}$.
+
+Suppose for contradiction that $\chi$ is ramified at $u$, meaning $\chi|_H \ne 0$ in $H^1(H, \mathbb{Z}/p)$. Then $\chi|_H$ defines a cyclic Galois extension $M/H$ of degree $p$. Because $M/H$ is finite separable, the trace pairing on $M/H$ is nondegenerate, so the integral closure $\mathcal{O}_M$ of $\mathcal{O}_H$ in $M$ lies between the free $\mathcal{O}_H$-lattice generated by an integral field basis and its trace-dual lattice; since $\mathcal{O}_H$ is a discrete valuation ring (a PID), $\mathcal{O}_M$ is a finite free $\mathcal{O}_H$-module of rank $p$. Because $\mathcal{O}_H$ is henselian, $\mathcal{O}_M$ is a discrete valuation ring and $e(M/H) [h_M : h] = p$, where $h_M$ is the residue field of $\mathcal{O}_M$. Since $h$ is separably closed, there are only two possibilities:
+\begin{enumerate}
+\item[(a)] $e(M/H) = p$ and $h_M = h$. Because $\pi$ is also a uniformizer of $L'$, a uniformizer of $M$ has valuation $1/p$ with respect to $w$, so $M L' / L'$ still has degree $p$, ramification index $p$, and residue field $h(T)^{\sep}$.
+\item[(b)] $e(M/H) = 1$ and $h_M / h$ is purely inseparable of degree $p$. Because $h(T)^{\sep}/h$ is separable (purely transcendental followed by separable algebraic), $h_M$ and $h(T)^{\sep}$ are linearly disjoint over $h$. Hence the compositum $h_M h(T)^{\sep}$ has degree $p$ over $h(T)^{\sep}$, so $M L' / L'$ again has degree $p$, with residue field $h_M h(T)^{\sep}$.
+\end{enumerate}
+
+In either case, $M L' / L'$ is a cyclic extension of degree $p$ cut out by $\chi|_{L'}$. Since $(\chi, T) = 0$ in $\Br(L')$, there exists $z \in (M L')^\times$ with $N_{M L' / L'}(z) = T$. Because $\mathcal{O}_{L'}$ is henselian, all $\Gal(M L' / L')$-conjugates of $z$ have the same valuation, so $w(T) = 0$ forces $z \in \mathcal{O}_{M L'}^\times$. Moreover, $\Gal(M L' / L')$ acts trivially on the residue field $k_{M L'}$ (in case~(a) because $k_{M L'} = h(T)^{\sep}$; in case~(b) because $k_{M L'} / h(T)^{\sep}$ is purely inseparable). Hence all $p$ conjugates of $z$ have the same reduction $\bar{z} \in k_{M L'}$, giving
+\[
+ T = \overline{N_{M L' / L'}(z)} = \bar{z}^p \in (k_{M L'})^p.
+\]
+In case~(a), $(k_{M L'})^p = (h(T)^{\sep})^p$. In case~(b), since $[h_M : h] = p$ is purely inseparable we have $h_M^p \subset h$, whence $(k_{M L'})^p = h_M^p (h(T)^{\sep})^p \subset h \cdot (h(T)^{\sep})^p \subset h(T)^{\sep}$. Now let $D = d/dT$ be the unique $h$-derivation on $h(T)^{\sep}$ extending the standard derivation $d/dT$ on $h(T)$. Then $D$ vanishes identically on $h$ and on $(h(T)^{\sep})^p$, hence kills $h \cdot (h(T)^{\sep})^p$ and therefore kills $\bar{z}^p$. On the other hand, $D(T) = 1 \ne 0$, a contradiction. Thus $\chi$ is unramified at $u$.
+\end{proof}
+
+\begin{example}[Sharpness: a single smooth proper model does not suffice]\label{ex:sharpness}
+Let $F = k(x, y)$ be the function field of $\mathbb{P}^1_k \times \mathbb{P}^1_k$ and let $\chi \in H^1(k(x), \mathbb{Z}/p)$ be the Artin--Schreier character of $z^p - z = 1/x$. Consider the class
+\[
+ \alpha = (\chi, 1 + x^p y) \in \Br(F)[p].
+\]
+We check that $\alpha$ is tame at every prime divisor of $\mathbb{P}^1_k \times \mathbb{P}^1_k$. Away from $x = 0$, the character $\chi$ is unramified and therefore vanishes over the strict henselization of every prime divisor other than $\{x = 0\}$. At $x = 0$, the extension $z^p - z = 1/x$ is totally ramified of degree $p$ (since $v_x(z) = -1/p$). In the henselization $F_{x=0}^h$, Hensel's lemma produces an element $b$ reducing to $1$ modulo $x$ and satisfying $b^{p-1}(b - 1) = xy$. Computing the norm from the Artin--Schreier extension (valid also for $p = 2$, where $-1 = 1$) gives
+\[
+ N(1 + x b z) = 1 - (xb)^{p-1} + \frac{(xb)^p}{x} = 1 + x^{p-1} b^{p-1}(b - 1) = 1 + x^p y,
+\]
+so $\alpha$ vanishes already in $\Br(F_{x=0}^h) \to \Br(F_{x=0}^{\sh})$. Nevertheless, the residue of $\alpha$ along $y = \infty$ is $-\chi$ on $k(x)$, which is wildly ramified at $x = 0$. One divisorial valuation missed by the prime divisors of $\mathbb{P}^1_k \times \mathbb{P}^1_k$ is the $x$-adic Gauss valuation centered at $(0, \infty)$ in the coordinates $(x, T)$ with $T = x^p y$: over its strict henselization the extension $z^p - z = 1/x$ remains totally ramified of degree $p$, while $1 + T$ cannot be a norm because its residue $1 + T$ is not a $p$-th power in $k(T)^{\sep}$. Thus testing tameness only at the prime divisors of an arbitrary smooth proper model does not imply Lemma~\ref{lem:residue-test}, even on a smooth projective surface.
+\end{example}
+
+\section{Finiteness on a fixed open variety}\label{sec:fixed-open}
+
+Let $k$ now be a finite field of characteristic $p > 0$. For a smooth integral $k$-variety $V$ with function field $F = k(V)$, recall from Theorem~\ref{thm:fixed-open} that
+\[
+ T(V) = \ker\Biggl(\Br(V) \longrightarrow \prod_{v \in \divVal(F)} \Br(F_v^{\sh})\Biggr),
+\]
+where $\divVal(F)$ includes all divisorial valuations of $F/k$, including those without center on $V$. We use Brauer purity in the form of \v{C}esnavi\v{c}ius \cite[Theorem~1.2]{Ces}: for any regular integral Noetherian scheme $X$ with function field $F$,
+\[
+ \Br(X) = \bigcap_{x \in X^{(1)}} \Br(\mathcal{O}_{X, x}) \qquad \text{inside } \Br(F),
+\]
+where $X^{(1)}$ is the set of codimension-$1$ points of $X$; this holds including the $p$-primary part.
+
+\begin{lemma}\label{lem:separable-kernel}
+For every finite separable field extension $E/F$, the kernel of the restriction map $\Br(V) \to \Br(E)$ is finite.
+\end{lemma}
+
+\begin{proof}
+Let $L/F$ be a finite Galois closure of $E/F$ with Galois group $G = \Gal(L/F)$. Over a nonempty dense open subscheme $V_0 \subset V$, the normalization of $V_0$ in $L$ is a finite \'etale Galois cover $W \to V_0$ with group $G$. Since $V, V_0, W$ are regular integral Noetherian schemes, the restriction maps $\Br(V) \to \Br(V_0)$ and $\Br(W) \to \Br(L)$ are injective \cite[Corollary~1.8]{Groth-BrII} (see also \cite[Theorem~3.5.4, p.~88]{CTS}), so $\ker(\Br(V) \to \Br(E))$ embeds into $\ker(\Br(V_0) \to \Br(W))$.
+
+Consider the Cartan--Leray spectral sequence for the finite \'etale Galois cover $W \to V_0$:
+\[
+ E_2^{a,b} = H^a\bigl(G, H^b_{\et}(W, \Gm)\bigr) \Longrightarrow H^{a+b}_{\et}(V_0, \Gm).
+\]
+It yields a finite filtration on $\ker\bigl(H^2_{\et}(V_0, \Gm) \to H^2_{\et}(W, \Gm)\bigr)$ whose graded pieces are subquotients of
+\[
+ H^2\bigl(G, \Gamma(W, \mathcal{O}_W^\times)\bigr)
+ \qquad \text{and} \qquad
+ H^1\bigl(G, \Pic(W)\bigr).
+\]
+Because $W$ is normal and of finite type over $\Spec \mathbb{Z}$, both $\Gamma(W, \mathcal{O}_W^\times)$ and $\Pic(W)$ are finitely generated abelian groups by Kahn \cite[Th\'eor\`eme~1(a) and Corollaire~1, p.~396]{Kahn}. For a finite group $G$ and a finitely generated $\mathbb{Z}[G]$-module $M$, every positive-degree cohomology group $H^i(G, M)$ ($i > 0$) is finitely generated and annihilated by $|G|$, hence finite. Therefore $\ker(\Br(V_0) \to \Br(W))$, and hence $\ker(\Br(V) \to \Br(E))$, is finite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed-open}]
+It suffices to prove that $T(V)[\ell]$ is finite for every prime $\ell$: indeed, for any $m > 1$ and prime $\ell \mid m$, multiplication by $\ell$ maps $T(V)[m]$ into $T(V)[m/\ell]$ with kernel $T(V)[\ell]$, so finiteness for all $m$ follows by induction on the number of prime factors of $m$.
+
+\emph{Case $\ell \ne p$.} From the \'etale Kummer exact sequence $1 \to \mu_\ell \to \Gm \xrightarrow{\ell} \Gm \to 1$ on $V_{\et}$, the group $\Br(V)[\ell]$ is a quotient of $H^2_{\et}(V, \mu_\ell)$. Because $V$ is of finite type over the finite field $k$ and $\ell$ is invertible on $V$, Deligne's finiteness theorem \cite[Th\'eor\`eme~1.1, p.~233]{SGA4.5} (applied to the structural morphism $V_{\bar{k}} \to \Spec \bar{k}$) implies that $H^i_{\et}(V_{\bar{k}}, \mu_\ell)$ is finite for all $i \ge 0$. Since $\Gal(\bar{k}/k) \cong \widehat{\mathbb{Z}}$ has cohomological dimension~$1$ (so $H^a(\Gal(\bar{k}/k), -)$ vanishes for $a \ge 2$ and is finite for $a = 0, 1$ on finite modules), the Hochschild--Serre spectral sequence for $V_{\bar{k}} \to V$ gives finiteness of $H^2_{\et}(V, \mu_\ell)$, hence of $\Br(V)[\ell] \supset T(V)[\ell]$.
+
+\emph{Case $\ell = p$.} Apply de Jong's alteration theorem \cite[Theorem~4.1 and Remark~4.2, p.~66]{dJ} to the $k$-variety $V$ with empty closed subset $Z = \emptyset$. Because $k$ is perfect, this yields a generically \'etale alteration $\varphi \colon V' \to V$ and an open immersion $V' \hookrightarrow Y$ into a smooth projective integral $k$-variety $Y$ whose complement $Y \setminus V'$ is a strict normal crossings divisor. In particular, each irreducible component $D$ of $Y \setminus V'$ is smooth and proper over $k$.
+
+Put $E = k(V')$. Since $E/F$ is finite separable, every divisorial valuation $w$ of $E/k$ restricts to a divisorial valuation $v = w|_F$ of $F/k$, and compatible choices of geometric closed points induce an embedding $F_v^{\sh} \hookrightarrow E_w^{\sh}$. Hence pullback along $\varphi$ maps $T(V)[p]$ into $T(V')[p]$, and its kernel is finite by Lemma~\ref{lem:separable-kernel} (note that no condition on $p \nmid [E : F]$ is required). It therefore suffices to prove that $T(V')[p]$ is finite.
+
+Let $D_1, \dots, D_r$ be the irreducible components of $Y \setminus V'$. For each $i \in \{1, \dots, r\}$, let $v_i$ be the divisorial valuation of $E$ corresponding to $D_i$. Every $\alpha \in T(V')[p]$ is tame at $v_i$, so by \eqref{eq:tame-exact} it has a well-defined residue $\partial_{v_i}(\alpha) \in H^1(k(D_i), \mathbb{Z}/p)$. By Lemma~\ref{lem:residue-test}, $\partial_{v_i}(\alpha)$ is unramified at every divisorial valuation of $k(D_i)/k$, and in particular at every codimension-$1$ point of the smooth $k$-variety $D_i$. By Zariski--Nagata purity of the branch locus, the associated $\mathbb{Z}/p$-torsor over $k(D_i)$ extends uniquely to a finite \'etale $\mathbb{Z}/p$-torsor over $D_i$, so $\partial_{v_i}(\alpha) \in H^1_{\et}(D_i, \mathbb{Z}/p)$. From the Artin--Schreier exact sequence $0 \to \mathbb{Z}/p \to \mathcal{O}_{D_i} \xrightarrow{F - 1} \mathcal{O}_{D_i} \to 0$ on $(D_i)_{\et}$, we obtain an exact sequence
+\[
+ H^0(D_i, \mathcal{O}_{D_i}) \longrightarrow H^1_{\et}(D_i, \mathbb{Z}/p) \longrightarrow H^1(D_i, \mathcal{O}_{D_i}).
+\]
+Since $D_i$ is proper over the finite field $k$, both $H^0(D_i, \mathcal{O}_{D_i})$ and $H^1(D_i, \mathcal{O}_{D_i})$ are finite-dimensional $k$-vector spaces, hence finite; thus $H^1_{\et}(D_i, \mathbb{Z}/p)$ is finite.
+
+Consequently, the combined residue homomorphism
+\[
+ \partial = (\partial_{v_1}, \dots, \partial_{v_r}) \colon T(V')[p] \longrightarrow \bigoplus_{i=1}^r H^1_{\et}(D_i, \mathbb{Z}/p)
+\]
+has finite target. If $\alpha \in \ker(\partial)$, then $\alpha \in \Br(V')$ and, by \eqref{eq:tame-exact}, $\alpha \in \Br(\mathcal{O}_{Y, D_i})$ for every $i = 1, \dots, r$. By Brauer purity \cite[Theorem~1.2]{Ces} on the regular scheme $Y$, we conclude that $\alpha \in \Br(Y)[p]$.
+
+It remains to verify that $\Br(Y)[p]$ is finite for the smooth proper $\mathbb{F}_p$-variety $Y$. On the small \'etale site $Y_{\et}$, every \'etale $Y$-scheme is smooth over $\mathbb{F}_p$ and hence reduced, so the $p$-th power endomorphism of $\Gm$ is injective. Writing $Q \coloneqq \Gm / \Gm^p$ on $Y_{\et}$, the long exact sequence in \'etale cohomology gives a surjection $H^1_{\et}(Y, Q) \twoheadrightarrow \Br(Y)[p]$. Viewing $Y$ as smooth over $\mathbb{F}_p$ (so the relative Frobenius coincides with the absolute Frobenius $F_Y \colon Y \to Y$), Illusie's Cartier exact sequence \cite[Chap.~0, Corollaire~2.1.18, (2.1.19), p.~517]{Ill} yields an exact sequence on $Y_{\et}$:
+\[
+ 0 \longrightarrow Q \xrightarrow{\ d\log\ } Z^1_Y \xrightarrow{\ 1 - C\ } \Omega^1_{Y/\mathbb{F}_p} \longrightarrow 0,
+\]
+where $Z^1_Y = \ker(d \colon \Omega^1_{Y/\mathbb{F}_p} \to \Omega^2_{Y/\mathbb{F}_p})$ and $C$ is the Cartier operator. Since $F_Y$ is a finite universal homeomorphism, pushforward along $F_Y$ is exact on $Y_{\et}$ and preserves \'etale cohomology, while $(F_Y)_* Z^1_Y = \ker\bigl((F_Y)_* \Omega^1_{Y/\mathbb{F}_p} \xrightarrow{(F_Y)_* d} (F_Y)_* \Omega^2_{Y/\mathbb{F}_p}\bigr)$ is a coherent $\mathcal{O}_Y$-module (as $(F_Y)_* d$ is $\mathcal{O}_Y$-linear). By \'etale-to-Zariski comparison for coherent sheaves and properness of $Y$ over $\mathbb{F}_p$, both $H^0_{\et}(Y, \Omega^1_{Y/\mathbb{F}_p}) = H^0(Y, \Omega^1_{Y/\mathbb{F}_p})$ and $H^1_{\et}(Y, Z^1_Y) = H^1(Y, (F_Y)_* Z^1_Y)$ are finite-dimensional $\mathbb{F}_p$-vector spaces, hence finite. The cohomology exact sequence of the Cartier sequence therefore shows that $H^1_{\et}(Y, Q)$ is finite, and hence $\Br(Y)[p]$ is finite. This proves that $T(V')[p]$, and thus $T(V)[p]$, is finite.
+\end{proof}
+
+\section{Torsors and the dual abelian variety}\label{sec:dual}
+
+Let $K$ be a finitely generated field of characteristic $p > 0$ with full finite field of constants $k$ (the algebraic closure of $\mathbb{F}_p$ in $K$). Let $A/K$ be an abelian variety and let $B = A^\vee$ be its dual abelian variety. By spreading out and shrinking, choose a smooth integral affine $k$-variety $U$ with function field $K$ over which $A$ and $B$ extend to dual abelian schemes $\mathcal{A}, \mathcal{B} \to U$. This single model $U$ works simultaneously for all torsors in $S_{\mathrm{div}}(A/K)$.
+
+\begin{proposition}\label{prop:dual}
+There is a homomorphism $S_{\mathrm{div}}(A/K) \to T(\mathcal{B})$ with finite kernel. In particular, $S_{\mathrm{div}}(A/K)[m]$ is finite for every positive integer $m$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: Normalized algebraic Brauer lift.}
+Let $f \colon X \to S$ be an abelian scheme over a Noetherian base $S$ with identity section $e \colon S \to X$. Because $f$ is proper and flat with $f_* \mathcal{O}_X = \mathcal{O}_S$ universally and admits the section $e$, we have $f_* \Gm = \Gm$ universally and the relative Picard functor $\Pic_{X/S}$ is identified with its \'etale sheafification $R^1 f_* \Gm$ on $S_{\et}$ \cite[Proposition~2.5.2 and Remark~2.5.3, pp.~62--63]{CTS}. The rigidified Poincar\'e bundle gives a natural morphism of \'etale sheaves $X^\vee \to R^1 f_* \Gm$ on $S_{\et}$.
+
+Consider the Leray spectral sequence $E_2^{a,b} = H^a_{\et}(S, R^b f_* \Gm) \Rightarrow H^{a+b}_{\et}(X, \Gm)$. The pullback $f^* \colon H^a_{\et}(S, \Gm) \to H^a_{\et}(X, \Gm)$ is split by $e^*$, so every differential landing in the bottom row $E_r^{*,0}$ vanishes. In particular $d_2 \colon E_2^{1,1} \to E_2^{3,0}$ vanishes, and since no other differentials enter or leave $(1,1)$, we have $E_\infty^{1,1} = E_2^{1,1} = H^1_{\et}(S, R^1 f_* \Gm)$. Thus the kernel of the edge homomorphism $H^2_{\et}(X, \Gm) \to H^0_{\et}(S, R^2 f_* \Gm)$ splits via $e^*$ as
+\[
+ \ker\bigl(H^2_{\et}(X, \Gm) \longrightarrow H^0_{\et}(S, R^2 f_* \Gm)\bigr)
+ = f^* H^2_{\et}(S, \Gm) \oplus \ker\bigl(e^* \colon \ker(\text{edge}) \longrightarrow H^2_{\et}(S, \Gm)\bigr),
+\]
+identifying $H^1_{\et}(S, R^1 f_* \Gm)$ canonically and injectively with the normalized subgroup of $H^2_{\et}(X, \Gm)$ consisting of classes killed by both the edge map and $e^*$ (explicitly, a lift $b$ is normalized by replacing $b$ with $b - f^*(e^* b)$). Composing with the map induced by $X^\vee \to R^1 f_* \Gm$ gives a homomorphism
+\[
+ \iota_{X/S} \colon H^1_{\et}(S, X^\vee) \longrightarrow H^1_{\et}(S, R^1 f_* \Gm) \lhook\joinrel\longrightarrow H^2_{\et}(X, \Gm),
+\]
+whose second arrow is injective. By naturality of the Leray spectral sequence and of the normalization $e^*$, the homomorphism $\iota_{X/S}$ is functorial with respect to base change $S' \to S$ between Noetherian schemes.
+
+Applying this construction to $B \to \Spec K$ (whose dual is $B^\vee \cong A$ by biduality) and composing with the injection $\Br(B) \hookrightarrow \Br(K(B))$ yields a homomorphism
+\[
+ \psi \colon H^1(K, A) \longrightarrow H^1\bigl(K, \Pic(B_{K^{\sep}})\bigr)
+ \lhook\joinrel\longrightarrow \Br(B) \lhook\joinrel\longrightarrow \Br(K(B)).
+\]
+Here $\Pic_{B/K}(K^{\sep}) = \Pic(B_{K^{\sep}})$ because $B$ has the $K$-rational point $0$. We verify that $\ker(\psi)$ is finite. By \cite[Theorem~4.1.1(i),(iii), p.~104]{CTS}, there is a short exact sequence of $\Gal(K^{\sep}/K)$-modules
+\[
+ 0 \longrightarrow A(K^{\sep}) \longrightarrow \Pic(B_{K^{\sep}}) \longrightarrow \NS(B_{K^{\sep}}) \longrightarrow 0,
+\]
+where $\NS(B_{K^{\sep}}) = \NS(B_{\overline{K}})$ is a finitely generated abelian group. Hence the Galois invariants $\NS(B_{K^{\sep}})^{\Gal(K^{\sep}/K)}$ form a finitely generated abelian group. Their image in $H^1(K, A)$ under the connecting homomorphism equals $\ker(\psi)$, and every element of $H^1(K, A)$ is torsion (as every torsor splits over a finite separable extension). A torsion quotient of a finitely generated abelian group is finite, so $\ker(\psi)$ is finite.
+
+\emph{Step 2: Extension over the fixed model $\mathcal{B}$.}
+Let $\xi \in S_{\mathrm{div}}(A/K)$ and set $\alpha = \psi(\xi) \in \Br(B) \subset \Br(K(B))$. We show that $\alpha \in \Br(\mathcal{B})$. By Brauer purity \cite[Theorem~1.2]{Ces} on the smooth integral $k$-scheme $\mathcal{B}$, it suffices to check that $\alpha \in \Br(\mathcal{O}_{\mathcal{B}, x})$ for every codimension-$1$ point $x \in \mathcal{B}^{(1)}$.
+
+If $x$ dominates $U$, then $\mathcal{O}_{\mathcal{B}, x} = \mathcal{O}_{B, x}$ and $\alpha \in \Br(B) \subset \Br(\mathcal{O}_{B, x})$. Otherwise, since $\mathcal{B} \to U$ is flat, $x$ maps to a codimension-$1$ point $y \in U^{(1)}$. Let $R = \mathcal{O}_{U, y}$ be the discrete valuation ring at $y$ (corresponding to a divisorial valuation $v_y \in \divVal(K)$) and let $j \colon \Spec K \hookrightarrow \Spec R$ be the generic inclusion. We have $j_* A = \mathcal{A}_R$ on $(\Spec R)_{\et}$: indeed, at the geometric closed point the valuative criterion of properness gives $\mathcal{A}_R(R^{\sh}) = A(\Frac R^{\sh})$, while at the geometric generic point both stalks coincide with $A(K^{\sep})$. The Leray spectral sequence for $j$ yields an exact sequence
+\[
+ 0 \longrightarrow H^1_{\et}(R, \mathcal{A}_R) \longrightarrow H^1(K, A) \longrightarrow H^0_{\et}(R, R^1 j_* A).
+\]
+The stalk of $R^1 j_* A$ at the geometric generic point $\Spec K^{\sep}$ is $H^1(K^{\sep}, A) = 0$, and its stalk at the geometric closed point is $H^1(K_{v_y}^{\sh}, A)$. Because $\xi \in S_{\mathrm{div}}(A/K)$, the image of $\xi$ vanishes at both geometric stalks and hence vanishes in $H^0_{\et}(R, R^1 j_* A)$. Thus $\xi$ lifts to a class $\tilde{\xi} \in H^1_{\et}(R, \mathcal{A}_R)$. By Step~1 applied to $\mathcal{B}_R \to \Spec R$, the image $\iota_{\mathcal{B}_R / R}(\tilde{\xi}) \in H^2_{\et}(\mathcal{B}_R, \Gm) = \Br(\mathcal{B}_R)$ (using regularity of $\mathcal{B}_R$ and \cite[Proposition~1.4]{Groth-BrII}, \cite[Lemma~3.5.2, p.~88]{CTS}) restricts to $\alpha$ on $B$. Since $\mathcal{O}_{\mathcal{B}, x}$ is a local ring of $\mathcal{B}_R$, we have $\alpha \in \Br(\mathcal{O}_{\mathcal{B}, x})$. Purity now implies $\alpha \in \Br(\mathcal{B})$.
+
+\emph{Step 3: Triviality at all divisorial valuations of $K(B)/k$.}
+Let $w$ be any divisorial valuation of $K(B)/k$, whether or not $w$ has a center on $\mathcal{B}$.
+\begin{itemize}
+\item If $w$ is trivial on $K$, then $\mathcal{O}_{K(B), w}$ contains $K$. Since $B$ is proper over $K$, the valuative criterion yields a morphism $\Spec \mathcal{O}_{K(B), w} \to B$. Pulling back $\alpha \in \Br(B)$ shows that $\alpha$ lies in $\Br(\mathcal{O}_{K(B), w})$, hence vanishes in $\Br(K(B)_w^{\sh})$ because $\Br(\mathcal{O}_{K(B), w}^{\sh}) = 0$ by \cite[Theorem~3.4.2(ii), p.~86]{CTS}.
+\item If $w$ is nontrivial on $K$, then its restriction $v = w|_K$ is a discrete valuation of rank~$1$ (as $w(K^\times)$ is a nonzero subgroup of $\mathbb{Z}$). By Abhyankar's inequality applied first to $K(B)/K$ and then to $K/k$,
+\[
+ \trdeg_k K - 1 = \trdeg_k \kappa(w) - \dim B \le \trdeg_k \kappa(v) \le \trdeg_k K - 1,
+\]
+where the first equality uses $\trdeg_k \kappa(w) = \trdeg_k K(B) - 1 = \trdeg_k K + \dim B - 1$. Hence equality holds and $v \in \divVal(K)$. Choosing a compatible embedding of separable closures of residue fields induces a local homomorphism $\mathcal{O}_{K,v}^{\sh} \to \mathcal{O}_{K(B),w}^{\sh}$ and hence a field embedding $K_v^{\sh} \hookrightarrow K(B)_w^{\sh}$ over $K$. Since $\xi \in S_{\mathrm{div}}(A/K)$ maps to $0$ in $H^1(K_v^{\sh}, A)$, functoriality of $\psi$ under base change from $K$ to $K_v^{\sh}$ implies that $\alpha$ vanishes in $\Br(B_{K_v^{\sh}})$ and therefore in $\Br(K(B)_w^{\sh})$.
+\end{itemize}
+Thus $\alpha \in T(\mathcal{B})$. This establishes the homomorphism $S_{\mathrm{div}}(A/K) \to T(\mathcal{B})$ with finite kernel $\ker(\psi) \cap S_{\mathrm{div}}(A/K)$. For every $m \ge 1$, the group $S_{\mathrm{div}}(A/K)[m]$ maps into the finite group $T(\mathcal{B})[m]$ (Theorem~\ref{thm:fixed-open}) with finite kernel, so $S_{\mathrm{div}}(A/K)[m]$ is finite.
+\end{proof}
+
+Note that Proposition~\ref{prop:dual} directly establishes Theorem~\ref{thm:dual-torsion}.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main-proof}
+
+We now assemble Theorem~\ref{thm:dual-torsion} with the positive-characteristic Tate conjecture for divisors \cite{OpenAI-Div} and the comparison theorems of Ertl, Keller, and Qin \cite{EKQ} to prove Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $d = \trdeg_{\mathbb{F}_p} K$ and let $k$ be the algebraic closure of $\mathbb{F}_p$ in $K$, which is a finite field of cardinality $q$.
+
+\emph{Case $d = 0$ ($K = k$ finite).}
+Since $A$ is a connected algebraic group over the finite field $k$, Lang's theorem \cite[Theorem~2, p.~557]{Lang56} gives $H^1(k, A) = 0$, so $S_{\mathrm{div}}(A/k) = 0$ is finite (and every subgroup in (ii) is trivial). For (iii), $A(k)$ is finite, so $\rk A(k) = 0$. On the analytic side, taking $U = \Spec k$ gives
+\[
+ \Phi_1(A/k, s) = \det\bigl(1 - \sigma_k^{-1} q^{-s} \mid H^1_{\et}(A_{\bar{k}}, \mathbb{Q}_\ell)\bigr)^{-1}.
+\]
+By Weil's Riemann hypothesis for abelian varieties over finite fields, every eigenvalue of $\sigma_k^{-1}$ on $H^1_{\et}(A_{\bar{k}}, \mathbb{Q}_\ell)$ has complex absolute value $q^{1/2} > 1$ (and when $\dim A = 0$, the determinant is $1$). Hence the denominator is nonzero at $s = 0$, so $\ord_{s = 0} \Phi_1(A/k, s) = 0 = \rk A(k)$.
+
+\emph{Case $d \ge 1$.}
+Let $B = A^\vee$ be the dual abelian variety over $K$. Choosing an ample line bundle on $A$ over $K$ defines a $K$-isogeny $\phi \colon A \to B$, with a quasi-inverse $K$-isogeny $\eta \colon B \to A$ satisfying $\eta \circ \phi = [n]_A$ and $\phi \circ \eta = [n]_B$ for some integer $n \ge 1$ (no separability or principal polarization is needed). Because $k$ is algebraically closed in $K$, there exists a smooth geometrically connected integral affine $k$-variety $U$ with function field $K$ over which $A, B, \phi, \eta$ spread out to dual abelian schemes $\mathcal{A}, \mathcal{B} \to U$ and $U$-isogenies $\phi \colon \mathcal{A} \to \mathcal{B}$, $\eta \colon \mathcal{B} \to \mathcal{A}$ with $\eta \circ \phi = [n]_{\mathcal{A}}$ and $\phi \circ \eta = [n]_{\mathcal{B}}$.
+
+By \cite[Main Theorem, p.~1]{OpenAI-Div}, the Tate conjecture $T^1(\mathcal{X}/k', \ell)$ for divisors holds for every smooth projective variety $\mathcal{X}$ over every finite field $k'$ of characteristic $p$ and every prime $\ell \ne p$. Applying Ertl--Keller--Qin \cite[Corollary~4.12(iii), pp.~55--56]{EKQ} to the smooth projective geometrically connected variety $B/K$ with smooth projective model $\mathcal{B} \to U$ shows that Conjecture~(B+S-D) holds for $B/K$, namely
+\[
+ \rk \Pic^0_{B/K}(K) = \ord_{s = d} \Phi_1(\mathcal{B}/U, s).
+\]
+By biduality, $\Pic^0_{B/K} \cong A$, so the left-hand side equals $\rk A(K)$. On the right-hand side, for every closed point $y \in |U|$, the induced maps $\phi_y^*, \eta_y^*$ on $H^1_{\et}(-, \mathbb{Q}_\ell)$ compose in both orders to multiplication by $n \ne 0$, hence are isomorphisms of $\Gal(\overline{\kappa(y)}/\kappa(y))$-representations. Therefore $P_{y,1}(\mathcal{B}_y, T) = P_{y,1}(\mathcal{A}_y, T)$ for every $y \in |U|$, so $\Phi_1(\mathcal{B}/U, s) = \Phi_1(\mathcal{A}/U, s)$. By \cite[Proposition~1.2, p.~8]{EKQ}, shrinking $U$ does not change the order of vanishing at $s = d$, proving part~(iii):
+\[
+ \rk A(K) = \ord_{s = d} \Phi_1(A/K, s).
+\]
+
+To prove part~(i), let
+\[
+ \Sha(A/K) \coloneqq \ker\Biggl(H^1(K, A) \longrightarrow \prod_{v \in \discVal(K)} H^1(K_v^{\sh}, A)\Biggr) \subset S_{\mathrm{div}}(A/K)
+\]
+be the strict all-discrete Tate--Shafarevich group of \cite[Introduction, p.~3, and Notation, p.~7]{EKQ}. Because Conjecture~(B+S-D) holds for $A/K$, Ertl--Keller--Qin \cite[Theorem~A, (4)$\Rightarrow$(3), p.~4]{EKQ} implies that $\Sha(A/K)$ has finite exponent. Furthermore, by \cite[Proposition~3.32(ii), p.~46]{EKQ}, the inclusion $\Sha(A/K) \hookrightarrow S_{\mathrm{div}}(A/K)$ has cokernel of finite exponent. Consequently, the full divisorial group $S_{\mathrm{div}}(A/K)$ is annihilated by the product of the exponents of the subgroup and the quotient: there exists an integer $M \ge 1$ such that
+\[
+ S_{\mathrm{div}}(A/K) = S_{\mathrm{div}}(A/K)[M].
+\]
+By Theorem~\ref{thm:dual-torsion} (Proposition~\ref{prop:dual}), $S_{\mathrm{div}}(A/K)[M]$ is finite. Therefore $S_{\mathrm{div}}(A/K)$ is finite, proving part~(i).
+
+Finally, we deduce part~(ii) from part~(i). It suffices to show that for every $v \in \divVal(K)$ and every $\xi \in H^1(K, A)$, if $\xi$ vanishes in $H^1(L_v, A)$ then $\xi$ vanishes in $H^1(K_v^{\sh}, A)$. When $K \subset L_v \subset K_v^{\sh}$, this is immediate by functoriality. When $L_v = \widehat{K}_v$ is the completion, represent $\xi$ by a smooth $A$-torsor $P$ over $K$ of dimension $g = \dim A$ (the case $g = 0$ is trivial). Vanishing of $\xi$ in $H^1(\widehat{K}_v, A)$ means $P(\widehat{K}_v) \ne \emptyset$. Pick a point $x_0 \in P(\widehat{K}_v)$ and, by smoothness of $P/K$, a Zariski-open affine neighborhood $W \subset P$ of $x_0$ admitting a standard \'etale presentation over $\mathbb{A}^g_K$,
+\[
+ W \cong \Spec\bigl((K[X_1,\dots,X_g][Y]/(f(X,Y)))_{h(X,Y)}\bigr),
+\]
+where $f$ is monic in $Y$ and at the coordinates $(c_0, y_0) \in \widehat{K}_v^g \times \widehat{K}_v$ of $x_0$ we have $f(c_0, y_0) = 0$, $f_Y(c_0, y_0) \ne 0$, and $h(c_0, y_0) \ne 0$. Write $a_j(c, b)$ and $d_j(c, b)$ for the coefficients of $Z^j$ in the Taylor expansions of $f(c, b + Z)$ and $h(c, b + Z)$, so $a_0(c_0, y_0) = 0$ and $a_1(c_0, y_0) d_0(c_0, y_0) \ne 0$. Let $\pi_v$ be a uniformizer of $v$. First fix an integer $m \ge 1$ large enough that at $(c_0, y_0)$ we have
+\[
+ v\bigl(\pi_v^{(j-1)m} a_j(c_0, y_0) / a_1(c_0, y_0)\bigr) > 0 \quad (j \ge 2),
+ \qquad
+ v\bigl(\pi_v^{jm} d_j(c_0, y_0) / d_0(c_0, y_0)\bigr) > 0 \quad (j \ge 1).
+\]
+Because $K_v^h$ is dense in $\widehat{K}_v$ for the $v$-adic topology and these finitely many conditions are open, we may choose $(c, b) \in (K_v^h)^g \times K_v^h$ sufficiently close to $(c_0, y_0)$ so that $a_1(c, b) d_0(c, b) \ne 0$, all the displayed positive-valuation inequalities persist at $(c, b)$, and $v(a_0(c, b)) > m + v(a_1(c, b))$. Then the rescaled polynomials
+\[
+ \tilde{f}(Z) \coloneqq \frac{f(c, b + \pi_v^m Z)}{\pi_v^m f_Y(c, b)},
+ \qquad
+ \tilde{h}(Z) \coloneqq \frac{h(c, b + \pi_v^m Z)}{h(c, b)}
+\]
+lie in $\mathcal{O}_{K,v}^h[Z]$ and reduce modulo $\pi_v$ to $Z$ and $1$, respectively. By Hensel's lemma in $\mathcal{O}_{K,v}^h$, there exists $z \in \pi_v \mathcal{O}_{K,v}^h$ with $\tilde{f}(z) = 0$ and $\tilde{h}(z) \in 1 + \pi_v \mathcal{O}_{K,v}^h \subset (\mathcal{O}_{K,v}^h)^\times$. Setting $y = b + \pi_v^m z \in K_v^h$ yields $f(c, y) = 0$ and $h(c, y) \ne 0$, hence a point $(c, y) \in W(K_v^h) \subset P(K_v^h) \subset P(K_v^{\sh})$. Thus $\xi$ maps to $0$ in $H^1(K_v^{\sh}, A)$. Therefore the kernel in part~(ii) is a subgroup of the finite group $S_{\mathrm{div}}(A/K)$, hence finite.
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ces}
+K. \v{C}esnavi\v{c}ius,
+\emph{Purity for the Brauer group},
+Duke Math. J. \textbf{168} (2019), no.~8, 1461--1486 (arXiv:1711.06456v4).
+
+\bibitem{CTS}
+J.-L. Colliot-Th\'el\`ene and A. N. Skorobogatov,
+\emph{The Brauer--Grothendieck Group},
+open draft dated October 31, 2019 (published as Ergebnisse der Mathematik und ihrer Grenzgebiete (3), Vol.~71, Springer, Cham, 2021; section and page references refer to the October 31, 2019 version).
+
+\bibitem{SGA4.5}
+P. Deligne,
+\emph{Th\'eor\`emes de finitude en cohomologie $\ell$-adique},
+in \emph{Cohomologie \'etale (SGA $4\frac{1}{2}$)}, Lecture Notes in Math., Vol.~569, Springer, Berlin, 1977, pp.~233--261.
+
+\bibitem{dJ}
+A. J. de Jong,
+\emph{Smoothness, semi-stability and alterations},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{83} (1996), 51--93.
+
+\bibitem{EKQ}
+V. Ertl, T. Keller, and Y. Qin,
+\emph{Comparison of different Tate conjectures},
+preprint, arXiv:2012.01337v4 (2025).
+
+\bibitem{Groth-BrII}
+A. Grothendieck,
+\emph{Le groupe de Brauer II: Th\'eorie cohomologique},
+in \emph{Dix Expos\'es sur la Cohomologie des Sch\'emas}, Adv. Stud. Pure Math., Vol.~3, North-Holland, Amsterdam, 1968, pp.~67--87.
+
+\bibitem{Ill}
+L. Illusie,
+\emph{Complexe de de Rham--Witt et cohomologie cristalline},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{12} (1979), no.~4, 501--661.
+
+\bibitem{Kahn}
+B. Kahn,
+\emph{Sur le groupe des classes d'un sch\'ema arithm\'etique},
+with an appendix by M. Hindry, Bull. Soc. Math. France \textbf{134} (2006), no.~3, 395--415.
+
+\bibitem{KT03}
+K. Kato and F. Trihan,
+\emph{On the conjectures of Birch and Swinnerton-Dyer in characteristic $p > 0$},
+Invent. Math. \textbf{153} (2003), no.~3, 537--592.
+
+\bibitem{Keller19}
+T. Keller,
+\emph{On an analogue of the conjecture of Birch and Swinnerton-Dyer for Abelian schemes over higher dimensional bases over finite fields},
+preprint, arXiv:1410.5294v2 (2019).
+
+\bibitem{Keller22}
+T. Keller,
+\emph{On the $p$-torsion of the Tate--Shafarevich group of abelian varieties over higher dimensional bases over finite fields},
+J. Th\'eor. Nombres Bordeaux \textbf{34} (2022), no.~2, 497--513, doi:10.5802/jtnb.1211.
+
+\bibitem{Lang56}
+S. Lang,
+\emph{Algebraic groups over finite fields},
+Amer. J. Math. \textbf{78} (1956), 555--563.
+
+\bibitem{LQ24}
+Z. Li and Y. Qin,
+\emph{On $p$-torsions of geometric Brauer groups},
+with an appendix by V. Ertl, preprint, arXiv:2406.19518v3 (2024).
+
+\bibitem{Milne75}
+J. S. Milne,
+\emph{On a conjecture of Artin and Tate},
+Ann. of Math. (2) \textbf{102} (1975), no.~3, 517--533.
+
+\bibitem{OpenAI-Div}
+OpenAI,
+\emph{The Tate conjecture for divisors in positive characteristic},
+preprint, December 19, 2026, \url{https://github.com/openai/math/tree/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026}.
+
+\bibitem{Schneider82}
+P. Schneider,
+\emph{Zur Vermutung von Birch und Swinnerton-Dyer \"uber globalen Funktionenk\"orpern},
+Math. Ann. \textbf{260} (1982), no.~4, 495--510.
+
+\bibitem{Tate65}
+J. Tate,
+\emph{Algebraic cycles and poles of zeta functions},
+in \emph{Arithmetical Algebraic Geometry (Proc. Conf. Purdue Univ., 1963)}, Harper \& Row, New York, 1965, pp.~93--110.
+
+\bibitem{Tate66}
+J. Tate,
+\emph{On the conjectures of Birch and Swinnerton-Dyer and a geometric analog},
+S\'eminaire Bourbaki, Vol.~9, Exp.~306, 1966, pp.~415--440.
+
+\end{thebibliography}
+
+\end{document}
