@@ -1,6 +1,6 @@
 # Guide to the Lean 4 Formalization
 
-This guide summarizes the formalized theorems, the unconditional pure-Mathlib cores, the explicitly stated external algebraic-geometry hypotheses, and the verification record.
+This guide summarizes the formalized theorems, the unconditional pure-Mathlib cores, the explicit theorem inputs (cited results, standard facts, and intermediate arguments of this paper), and the verification record.
 
 ## Scope
 
@@ -13,7 +13,7 @@ All 14 declarations in `BSDCharP/Paper/Statements.lean` (matched 1-to-1 in `CLAI
 4. `BSDCharP.core_algebra_group_and_linear_engines`: Nakayama submodule equality, finiteness of finitely generated `n`-torsion abelian groups and torsion quotients of subgroups of finitely generated abelian groups, prime-factor induction for `m`-torsion finiteness, exact-sequence finiteness, split-section normalization `b ↦ b - f*(e* b)`, Abhyankar transcendence-degree squeeze, characteristic-0 isogeny invariance of `det(1 - t σ)`, Weil RH nonvanishing at `s = 0`, and exponent-product assembly.
 5. `BSDCharP.nonvacuity_interface_models`: Abstract interface inhabitation witness at `p = 2` (and `d = 0, 1`) inhabiting every interface structure in `BSDCharP/Defs/Geometry.lean` (abstract inhabitation check only; does not construct a geometric realization or exercise every branch antecedent).
 
-### Main paper results (`PROVED GIVEN` explicit external hypotheses)
+### Abstract conditional main results (`PROVED GIVEN` explicit theorem inputs; geometric instances not constructed in Lean)
 - `BSDCharP.lem_2_1_residue_unramified` (Lemma 2.1)
 - `BSDCharP.ex_2_2_sharpness` (Example 2.2)
 - `BSDCharP.lem_3_1_separable_kernel` (Lemma 3.1)
@@ -24,9 +24,9 @@ All 14 declarations in `BSDCharP/Paper/Statements.lean` (matched 1-to-1 in `CLAI
 - `BSDCharP.thm_1_1_i_sha_div_finite` (Theorem 1.1(i))
 - `BSDCharP.thm_1_1_ii_stricter_sha_finite` (Theorem 1.1(ii))
 
-## External Hypotheses and Domain Notes
+## Explicit Theorem Inputs and Domain Notes
 
-Every external algebraic-geometry theorem used in `BSDCharP/Defs/Geometry.lean` is passed explicitly as a named structure field (never a custom axiom) and corresponds to a published or publicly posted source:
+The structure fields in `BSDCharP/Defs/Geometry.lean` (never custom axioms) combine cited results, standard facts, and intermediate arguments of this paper—including ramification and norm analysis, cohomological finiteness for closed differential forms, and extension of torsors and Brauer classes (without constructing the geometric instances). The cited literature sources referenced by the paper are:
 
 - **Česnavičius (2019, Thm. 1.2):** Brauer purity `Br(X) = ⋂_{x ∈ X^(1)} Br(O_{X, x})` on regular integral Noetherian schemes (including the `p`-primary part).
 - **Colliot-Thélène–Skorobogatov (*The Brauer–Grothendieck Group*):** Prop. 2.5.2 & Rem. 2.5.3 (relative Picard sheafification), Thm. 3.4.2(i)–(ii) (Azumaya reduction and `Br(O^sh) = 0`), Lem. 3.5.2 & Thm. 3.5.4 (torsion and generic-fiber injection), Thm. 4.1.1(i),(iii) (finitely generated `NS(B_{K^sep})`), Prop. 4.3.2 & Rem. 4.3.3 (Leray edge exact sequence and retraction).
@@ -38,7 +38,7 @@ Every external algebraic-geometry theorem used in `BSDCharP/Defs/Geometry.lean` 
 - **Illusie (1979, Ch. 0, Cor. 2.1.18, (2.1.19), p. 517):** Cartier exact sequence on smooth proper varieties over `𝔽_p`.
 - **Kahn (2006, Thm. 1(a) & Cor. 1, p. 396):** Finite generation of global units and Picard groups of normal arithmetic schemes.
 - **Lang (1956, Thm. 2, p. 557):** Vanishing of `H^1(k, A)` for connected algebraic groups over finite fields.
-- **Milne (*Class Field Theory*, Cor. 1.32 & Prop. 3.4; *Lectures on Étale Cohomology*, Thm. 9.4 p. 65 & Cor. 9.8 p. 68):** Finiteness of positive-degree finite-group cohomology on finitely generated modules, characteristic-independent cyclic norm criterion, and excision isomorphism `H^3_x(R, Gm) ≃ H^3_x(R^h, Gm)` returning henselian Brauer extensions to `Br(O_{Y, D_i})`.
+- **Additional intermediate steps of this paper & standard facts (note: historical comments in `BSDCharP/Defs/Geometry.lean` also reference Milne's *Class Field Theory* and *Lectures on Étale Cohomology* for finite-group cohomology, cyclic norms, and supported-cohomology excision, which are not cited in the paper's bibliography):** ramification/norm reduction (`ResidueTestData`, `SharpnessModelData`), coherent finiteness of closed differentials `H^1_et(Y, Z^1_Y)`, and lifting/base-change extension of torsors and Brauer classes (`DualAbelianData`).
 - **Positive-characteristic Tate conjecture for divisors (December 2026, Main Theorem):** Tate conjecture for divisors over finite fields of characteristic `p`.
 - **Standard textbook facts:** Stacks Project Tags 04GE (Hensel), 0EXQ (DVR degree formula `e · f = p`), 031U (formal étaleness), 0BMB (Zariski–Nagata purity), Bourbaki linear disjointness, Artin–Schreier exact sequence + Serre proper coherent finiteness, Abhyankar's inequality, and Weil Riemann hypothesis for abelian varieties over finite fields.
 
